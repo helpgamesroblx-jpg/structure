@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structure — Web Design & Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-light:#ffffff;
+  --text-dark:#111;
+  --accent:#6c5ce7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Ubuntu', sans-serif;background:var(--bg-light);color:var(--text-dark);line-height:1.5;font-size:16px;letter-spacing:0.02em;cursor:none;}
+.container{width:90%;max-width:1200px;margin:0 auto}
+.header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid #eee;z-index:100;padding:16px 0}
+.header .container{display:flex;justify-content:space-between;align-items:center}
+.logo-link{display:flex;align-items:center;gap:8px;text-decoration:none;overflow:hidden}
+.logo-img{height:30px;width:auto;display:block}
+.logo-text{font-size:20px;font-weight:700;color:var(--text-dark);white-space:nowrap;transform:translateX(-8px);opacity:0;transition:opacity .3s, transform .3s}
+.logo-link:hover .logo-text{opacity:1;transform:translateX(0)}
+.nav a{margin-left:24px;text-decoration:none;color:var(--text-dark);font-weight:500;position:relative;cursor:pointer}
+.nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);transition:.3s}
+.nav a:hover::after{width:100%}
+.hero{position:relative;overflow:hidden;padding:100px 0;text-align:center;background:linear-gradient(120deg,#f9f9ff,#fff)}
+.hero h1{font-size:48px;line-height:1.1;max-width:700px;margin:0 auto 20px}
+.hero p{font-size:18px;color:#555;max-width:520px;margin:0 auto 32px}
+.hero button{padding:14px 36px;border-radius:999px;border:none;background:var(--accent);color:#fff;font-size:16px;cursor:pointer;transition:.3s;position:relative;overflow:hidden;}
+.hero button:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(108,92,231,.3);}
+.trust{display:flex;gap:24px;justify-content:center;margin-top:40px;font-weight:500;color:#555}
+.trust span{padding:8px 12px;border-radius:999px;background:#f3f4f6;font-size:14px}
+.section{padding:60px 0}
+.section h2{font-size:32px;margin-bottom:40px;letter-spacing:0.02em;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card{padding:32px;border-radius:20px;background:#fff;border:1px solid #eee;transition:.3s;text-align:center}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 24px rgba(0,0,0,.06)}
+.card h3{font-size:20px;margin-bottom:8px;font-weight:600}
+.card p{color:#666;font-size:15px;line-height:1.5}
+.pricing-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.pricing-card{display:flex;flex-direction:column;background:#fff;padding:48px 40px;border-radius:24px;border:1px solid #e5e7eb;text-align:center;transition:.3s}
+.pricing-card:hover{transform:translateY(-2px)}
+.pricing-card h3{font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:12px}
+.pricing-card .price{font-size:38px;font-weight:700;margin:16px 0 24px;color:var(--text-dark)}
+.pricing-card ul{list-style:none;flex-grow:1;color:#555;font-size:14px;line-height:1.6;padding:0;margin:0 0 20px}
+.pricing-card .pay-btn{margin-top:auto;padding:12px 28px;border-radius:999px;border:1px solid #ddd;background:#000;color:#fff;font-weight:600;cursor:pointer;transition:all .25s ease;text-decoration:none;display:inline-block;}
+.pricing-card .pay-btn:hover{background:#111;transform:translateY(-1px);}
+.pricing-card.featured{position:relative;border:1px solid rgba(108,92,231,0.45);background:radial-gradient(120% 80% at 50% -20%, rgba(108,92,231,0.2), transparent 60%),linear-gradient(180deg, rgba(108,92,231,0.15), rgba(108,92,231,0.05));box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 24px 48px rgba(0,0,0,0.12)}
+.pricing-card.featured h3{font-size:14px;font-weight:900;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+.pricing-card.featured .badge{position:absolute;top:16px;right:16px;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:600;background:rgba(108,92,231,0.12);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.pricing-card.featured .pay-btn{background:var(--accent);border:none;}
+.pricing-card.featured .pay-btn:hover{filter:brightness(0.95);}
+.apple-process{display:flex;gap:32px;font-size:16px;font-weight:600;letter-spacing:0.02em;color:var(--text-dark);justify-content:center;text-align:center}
+.apple-process li{list-style:none}
+.contact-form{max-width:420px;display:flex;flex-direction:column;gap:16px}
+.contact-form input,.contact-form textarea{padding:14px;border-radius:12px;border:1px solid #e5e7eb;font-size:15px}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(108,92,231,.1)}
+.contact-form button{padding:14px;border-radius:999px;background:var(--accent);color:#fff;border:none;font-size:16px;cursor:pointer;transition:.25s}
+.contact-form button:hover{box-shadow:0 8px 24px rgba(108,92,231,.3)}
+.footer{padding:32px 0;text-align:center;background:#000;color:#777;font-size:14px}
+.reveal{opacity:0;transform:translateY(16px);transition:.6s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* Liquid background in hero */
+.liquid-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.liquid-bg span{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.6;animation:float 18s infinite ease-in-out;}
+.liquid-bg span:nth-child(1){background:#6c5ce7;top:-120px;left:-120px;}
+.liquid-bg span:nth-child(2){background:#a29bfe;bottom:-140px;right:-100px;animation-delay:6s;}
+.liquid-bg span:nth-child(3){background:#ffeaa7;bottom:-100px;left:30%;animation-delay:12s;}
+@keyframes float{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-80px) translateX(60px)}}
+.hero .container{position:relative;z-index:1}
+
+/* Custom liquid cursor */
+
+.hero::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:180px;
+  background:linear-gradient(
+    to bottom,
+    rgba(249,249,255,0),
+    #ffffff
+  );
+  pointer-events:none;
+}
+#services{
+  padding-top:80px;
+}
+.hero::after{
+  backdrop-filter:blur(6px);
+}
+
+@media(max-width:768px){.hero h1{font-size:36px}.nav a{margin-left:12px}}
+</style>
+</head>
+<body id="top">
+
+<header class="header"><div class="container"><a href="#top" class="logo-link"><img src="LOGOSTR.png" alt="Structure logo" class="logo-img"><span class="logo-text">Structure</span></a><nav class="nav"><a data-target="#services">Services</a><a data-target="#pricing">Pricing</a><a data-target="#process">Process</a><a data-target="#contact">Contact</a></nav></div></header>
+
+<section class="hero">
+  <div class="liquid-bg"><span></span><span></span><span></span></div>
+  <div class="container">
+    <h1><span>High-Performance</span><br><span>Websites</span><br><span>for Business Growth</span></h1>
+    <p>We design and develop clean, fast and conversion-focused websites.</p>
+    <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Free Consultation</button>
+    <div class="trust"><span>3+ years experience</span><span>Fast delivery</span><span>Conversion-focused</span></div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="container"><h2>Services</h2>
+    <div class="cards">
+      <div class="card reveal"><h3>Web Design</h3><p>UX/UI, landing pages.</p></div>
+      <div class="card reveal"><h3>Front-End</h3><p>HTML, CSS, JavaScript.</p></div>
+      <div class="card reveal"><h3>Development</h3><p>From idea to launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="section">
+  <div class="container"><h2>Pricing</h2>
+    <div class="pricing-cards">
+      <div class="pricing-card reveal">
+        <h3>Starter</h3>
+        <p class="price">$29</p>
+        <ul><li>Website layout</li><li>Clean responsive markup</li></ul>
+        <a href="https://t.me/Structurepaybot?start=starter" class="pay-btn">Pay via Telegram</a>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="badge">Recommended</div>
+        <h3>Business</h3>
+        <p class="price">$49</p>
+        <ul><li>Multi-page</li><li>SEO</li></ul>
+        <a href="https://t.me/Structurepaybot?start=business" class="pay-btn">Pay via Telegram</a>
+      </div>
+      <div class="pricing-card reveal">
+        <h3>Premium</h3>
+        <p class="price">from $99</p>
+        <ul><li>Custom</li></ul>
+        <a href="https://t.me/Structurepaybot?start=premium" class="pay-btn">Pay via Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>
+<button class="pricing-card reveal" onclick="copySimpleJS()">Copy SimpleJSCode</button>
+<section id="process" class="section">
+  <div class="container">
+    <h2>How We Work</h2>
+    <ol class="process apple-process"><li>Brief</li><li>Design</li><li>Development</li><li>Launch</li></ol>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <h2>Contact Us</h2>
+    <form action="https://formspree.io/f/mzdvwkrp" method="POST" class="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Tell us about your project" required></textarea>
+      <input type="text" name="_gotcha" style="display:none">
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">© 2026 Structure · structurereply@gmail.com</footer>
+
+<script>
+// Жидкий курсор
+
+
+
+// Smooth scroll для навигации
+document.querySelectorAll('.nav a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    const target=document.querySelector(link.dataset.target);
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Reveal элементы
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.style.transitionTimingFunction='cubic-bezier(.2,.8,.2,1)'; e.target.classList.add('show');}
+  });
+},{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Copy SimpleJSCode.js
+function copySimpleJS(){
+  const t=document.getElementById("simplejs");
+  t.select();
+  t.setSelectionRange(0,999999);
+  document.execCommand("copy");
+  alert("Copied");
+}
+</script>
+</body>
+</html>
